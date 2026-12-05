@@ -1,4 +1,4 @@
-package com.crownloop.app.ui
+package com.crownloop.ui
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -42,8 +42,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.crownloop.app.GameViewModel
-import com.crownloop.app.HUMAN_ID
 import com.crownloop.engine.Card
 import com.crownloop.engine.CardType
 import com.crownloop.engine.CornerKind
@@ -53,7 +51,7 @@ import com.crownloop.engine.Phase
 import com.crownloop.engine.Space
 
 @Composable
-fun CrownloopApp(vm: GameViewModel) {
+fun CrownloopApp(vm: GameController) {
     CrownloopTheme {
         Box(
             Modifier
@@ -96,7 +94,7 @@ private fun StartScreen(onStart: (Int) -> Unit) {
 }
 
 @Composable
-private fun GameScreen(vm: GameViewModel, game: Game, version: Int) {
+private fun GameScreen(vm: GameController, game: Game, version: Int) {
     Column(Modifier.fillMaxSize()) {
         PlayersBar(game, version)
         BoardView(
@@ -279,7 +277,7 @@ private fun cornerIcon(kind: CornerKind) = when (kind) {
 }
 
 @Composable
-private fun CenterPanel(vm: GameViewModel, game: Game) {
+private fun CenterPanel(vm: GameController, game: Game) {
     Column(Modifier.fillMaxSize()) {
         val turnText = if (game.current.id == HUMAN_ID) "Your turn" else "${game.current.name}'s turn"
         Text("Round ${game.turnNumber} · $turnText", fontWeight = FontWeight.Bold, color = Palette.ink)
@@ -353,7 +351,7 @@ fun CardView(card: Card, selected: Boolean = false, price: Int? = null, onClick:
 }
 
 @Composable
-private fun ActionBar(vm: GameViewModel, game: Game) {
+private fun ActionBar(vm: GameController, game: Game) {
     val myTurn = game.current.id == HUMAN_ID && game.phase != Phase.GAME_OVER
     Row(
         Modifier
@@ -373,7 +371,7 @@ private fun ActionBar(vm: GameViewModel, game: Game) {
 }
 
 @Composable
-private fun MarketDialog(vm: GameViewModel, game: Game) {
+private fun MarketDialog(vm: GameController, game: Game) {
     val me = game.players[HUMAN_ID]
     val canBuy = game.current.id == HUMAN_ID && game.phase == Phase.MAIN
     AlertDialog(
@@ -398,7 +396,7 @@ private fun MarketDialog(vm: GameViewModel, game: Game) {
 }
 
 @Composable
-private fun HoldingDialog(vm: GameViewModel, game: Game, index: Int) {
+private fun HoldingDialog(vm: GameController, game: Game, index: Int) {
     val h = game.holding(index)
     val me = game.players[HUMAN_ID]
     val tiers = listOf("Camp", "Outpost", "Keep", "Citadel")
@@ -435,7 +433,7 @@ private fun HoldingDialog(vm: GameViewModel, game: Game, index: Int) {
 }
 
 @Composable
-private fun GameOverDialog(vm: GameViewModel, game: Game) {
+private fun GameOverDialog(vm: GameController, game: Game) {
     val won = game.winner?.id == HUMAN_ID
     AlertDialog(
         onDismissRequest = {},

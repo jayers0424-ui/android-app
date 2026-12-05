@@ -31,3 +31,14 @@ jobs:
         with:
           name: crownloop-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Build Linux desktop app
+        run: |
+          ./gradlew :desktop:createDistributable
+          tar -czf crownloop-linux-x64.tar.gz -C desktop/build/compose/binaries/main/app crownloop
+
+      # Packed as .tar.gz so the launcher keeps its permission to run.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crownloop-linux-x64
+          path: crownloop-linux-x64.tar.gz
