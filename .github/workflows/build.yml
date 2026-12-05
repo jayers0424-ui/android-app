@@ -1,0 +1,33 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Rules tests
+        run: ./gradlew :rules-engine:test
+
+      - name: Balance check (500 AI games)
+        run: ./gradlew :simulator:run --args="500 2"
+
+      - name: Build test APK
+        run: ./gradlew :app:assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crownloop-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
