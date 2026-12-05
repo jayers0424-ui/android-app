@@ -60,7 +60,8 @@ data class CardDef(
     val power: Int = 0,
     val health: Int = 0,
     val effects: List<Effect> = emptyList(),
-    val target: TargetKind = TargetKind.NONE,
+    /** Creatures default to garrisoning one of your Holdings. */
+    val target: TargetKind = if (type == CardType.CREATURE) TargetKind.OWN_HOLDING else TargetKind.NONE,
     /** How many copies go into the shared Market pile. Starter cards use 0. */
     val marketCopies: Int = 0,
 )

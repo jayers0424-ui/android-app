@@ -2,6 +2,7 @@ rootProject.name = "crownloop"
 
 pluginManagement {
     repositories {
+        google()
         gradlePluginPortal()
         mavenCentral()
     }
@@ -9,9 +10,15 @@ pluginManagement {
 
 dependencyResolutionManagement {
     repositories {
+        google()
         mavenCentral()
     }
 }
 
 include(":rules-engine")
 include(":simulator")
+
+// The Android app needs the Android SDK. Set SKIP_ANDROID=1 to build only the engine and simulator.
+if (System.getenv("SKIP_ANDROID") == null) {
+    include(":app")
+}
