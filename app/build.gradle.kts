@@ -30,6 +30,9 @@ android {
     buildFeatures {
         compose = true
     }
+
+    // Game screens shared with the desktop app.
+    sourceSets["main"].kotlin.srcDir("../shared-ui/src")
 }
 
 kotlin {

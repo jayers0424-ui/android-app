@@ -1,11 +1,9 @@
-package com.crownloop.app
+package com.crownloop.ui
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
 import com.crownloop.engine.Card
 import com.crownloop.engine.CardType
 import com.crownloop.engine.Game
@@ -13,6 +11,7 @@ import com.crownloop.engine.GreedyAi
 import com.crownloop.engine.IllegalMoveException
 import com.crownloop.engine.Phase
 import com.crownloop.engine.TargetKind
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -20,10 +19,11 @@ const val HUMAN_ID = 0
 private val RIVAL_NAMES = listOf("Baron Bramble", "Duchess Fizz", "Old King Pudding")
 
 /**
- * Holds the running game for the UI. The engine is mutable, so every change bumps [version];
- * composables read [version] to know they must redraw.
+ * Holds the running game for the UI, shared by the Android and desktop apps. The engine is mutable,
+ * so every change bumps [version]; composables read [version] to know they must redraw.
+ * [scope] runs the computer rivals' turns and should outlive screen rotations (Android: viewModelScope).
  */
-class GameViewModel : ViewModel() {
+class GameController(private val scope: CoroutineScope) {
     var game by mutableStateOf<Game?>(null)
         private set
     var version by mutableIntStateOf(0)
@@ -125,7 +125,7 @@ class GameViewModel : ViewModel() {
         val g = game ?: return
         if (g.phase == Phase.GAME_OVER || g.current.id == HUMAN_ID) return
         aiThinking = true
-        viewModelScope.launch {
+        scope.launch {
             while (g.phase != Phase.GAME_OVER && g.current.id != HUMAN_ID) {
                 delay(900)
                 ai.playTurn(g)

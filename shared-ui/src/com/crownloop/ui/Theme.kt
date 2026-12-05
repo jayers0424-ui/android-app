@@ -1,4 +1,4 @@
-package com.crownloop.app.ui
+package com.crownloop.ui
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.lightColorScheme
